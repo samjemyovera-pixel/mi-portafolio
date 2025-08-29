@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio Digital - Inicio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" integrity="sha512-GYTO5IcR2O1M+8zhQZHcNhywEnHV3ftPFU36P5/TXREjHo+MxkBYkaOgF348wDq5MWkC6zP9r5af4m0G8C+cmdQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* --- Estilos para la animación de carga (solo de aparecer) --- */
+        #intro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3em;
+            font-weight: bold;
+            text-align: center;
+            z-index: 9999;
+            cursor: pointer;
+            transition: opacity 2s ease-in-out, visibility 2s ease-in-out;
+        }
+        #intro.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        #intro span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fade-in-up 5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+        #intro span:nth-child(1) { animation-delay: 0.2s; }
+        #intro span:nth-child(2) { animation-delay: 0.3s; }
+        #intro span:nth-child(3) { animation-delay: 0.4s; }
+        #intro span:nth-child(4) { animation-delay: 0.5s; }
+        #intro span:nth-child(5) { animation-delay: 0.6s; }
+        #intro span:nth-child(6) { animation-delay: 0.7s; }
+        #intro span:nth-child(7) { animation-delay: 0.8s; }
+        #intro span:nth-child(8) { animation-delay: 0.9s; }
+        #intro span:nth-child(9) { animation-delay: 1.0s; }
+        #intro span:nth-child(10) { animation-delay: 1.1s; }
+        #intro span:nth-child(11) { animation-delay: 1.2s; }
+        #intro span:nth-child(12) { animation-delay: 1.3s; }
+        #intro span:nth-child(13) { animation-delay: 1.4s; }
+        #intro span:nth-child(14) { animation-delay: 1.5s; }
+        #intro span:nth-child(15) { animation-delay: 1.6s; }
+        #intro span:nth-child(16) { animation-delay: 1.7s; }
+
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Estilos para el contenido principal de la página --- */
+        #main-content {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 2s ease-in-out, transform 2s ease-in-out;
+        }
+        body.content-visible #main-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Estilos del portafolio (modificados para paleta de colores suaves) */
+        .hero-bg {
+            background: linear-gradient(135deg, #e6e6fa 0%, #8a2be2 100%);
+            background-size: 200% 200%;
+            animation: gradient 8s ease infinite;
+        }
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .profile-img {
+            border: 5px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+        .profile-img:hover {
+            transform: scale(1.05);
+            border-color: rgba(255,255,255,0.5);
+        }
+        /* Estilo para la transición suave del color del texto */
+        .color-changing-text {
+            transition: color 4s ease-in-out; /* <-- Sincronizado con el banner */
+        }
+    </style>
+    
+</head>
+<body class="font-sans antialiased text-gray-800 bg-gray-50">
+    <div id="intro">
+        <span>T</span><span>o</span><span>c</span><span>a</span><span>&nbsp;</span><span>p</span><span>a</span><span>r</span><span>a</span><span>&nbsp;</span><span>e</span><span>n</span><span>t</span><span>r</span><span>a</span><span>r</span>
+    </div>
+
+    <div id="main-content">
+        <nav class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-10" data-aos="fade-down" data-aos-delay="200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16">
+            <div class="flex items-center">
+                <a href="index.html" class="text-xl font-bold text-purple-800">MiPortafolio</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="portafolio.html" class="text-purple-800 font-medium">Inicio</a>
+                <a href="proyectos.html" class="text-gray-700 hover:text-purple-800">Proyectos</a>
+                <a href="habilidades.html" class="text-gray-700 hover:text-purple-800">Habilidades</a>
+                <a href="contacto.html" class="text-gray-700 hover:text-purple-800">Contacto</a>
+            </div>
+            <div class="md:hidden flex items-center">
+                <button id="mobileMenuButton" class="p-2 rounded-md hover:bg-gray-100">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-white/90 backdrop-blur-md shadow-md">
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+            </div>
+    </div>
+</nav>
+        <section class="hero-bg text-white py-24" data-aos="fade-up" data-aos-delay="200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="md:flex items-center justify-between">
+            <div class="md:w-1/2 mb-12 md:mb-0" data-aos="fade-right" data-aos-delay="400">
+                <h1 class="text-3xl md:text-5xl font-bold mb-6 color-changing-text">Hola, soy Samuel Yovera</h1>
+                <h2 class="text-3xl md:text-4xl font-semibold mb-8 color-changing-text">Informático</h2>
+                <p class="text-3xl mb-8 max-w-lg color-changing-text">Uniendo la creatividad de la programación con la lógica de <br>sistemas y la conectividad de <br>redes para construir soluciones tecnológicas integrales y eficientes.</p>
+                </div>
+            <div class="md:w-1/2 flex justify-center" data-aos="fade-left" data-aos-delay="600">
+                <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden profile-img shadow-2xl">
+                    <img src="images/foto de perfil.jpg" alt="Retrato profesional de un desarrollador sonriente con fondo borroso de código" class="w-full h-full object-cover" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+        <section class="py-20 bg-white" data-aos="fade-up" data-aos-delay="400">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-up" data-aos-delay="200">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">Explora Mi Portafolio</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">Descubre Mucho Más Sobre Mí.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <a href="proyectos.html" class="group" data-aos="fade-right" data-aos-delay="600">
+                        <div class="bg-pink-100 rounded-xl p-8 text-center hover:bg-pink-200 transition duration-300 h-full flex flex-col items-center">
+                            <div class="w-20 h-20 bg-pink-200 rounded-full flex items-center justify-center mb-6 group-hover:bg-white transition duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-purple-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Proyectos</h3>
+                            <p class="text-gray-600">Descubre mis trabajos más recientes y destacados.</p>
+                            <p class="mt-4 text-purple-800 font-medium group-hover:underline">Ver todos →</p>
+                        </div>
+                    </a>
+
+                    <a href="habilidades.html" class="group" data-aos="fade-up" data-aos-delay="800">
+                        <div class="bg-pink-100 rounded-xl p-8 text-center hover:bg-pink-200 transition duration-300 h-full flex flex-col items-center">
+                            <div class="w-20 h-20 bg-pink-200 rounded-full flex items-center justify-center mb-6 group-hover:bg-white transition duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-purple-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Habilidades</h3>
+                            <p class="text-gray-600">Tecnologías y herramientas que domino.</p>
+                            <p class="mt-4 text-purple-800 font-medium group-hover:underline">Ver detalles →</p>
+                        </div>
+                    </a>
+
+                    <a href="contacto.html" class="group" data-aos="fade-left" data-aos-delay="1000">
+                        <div class="bg-pink-100 rounded-xl p-8 text-center hover:bg-pink-200 transition duration-300 h-full flex flex-col items-center">
+                            <div class="w-20 h-20 bg-pink-200 rounded-full flex items-center justify-center mb-6 group-hover:bg-white transition duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-purple-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Contacto</h3>
+                            <p class="text-gray-600">Hablemos sobre cómo puedo ayudarte.</p>
+                            <p class="mt-4 text-purple-800 font-medium group-hover:underline">Contáctame →</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="bg-gray-900 text-white py-12" data-aos="fade-up" data-aos-delay="1200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="mb-6 md:mb-0">
+                        <span class="text-xl font-bold text-purple-400">MiPortafolio</span>
+                        <p class="mt-2 text-gray-400">Desarrollando soluciones digitales innovadoras.</p>
+                    </div>
+                    
+                <div class="mt-8 pt-8 border-t border-gray-800 text-center text-gray-400">
+    <p>&copy; 2023 MiPortafolio. Todos los derechos reservados.</p>
+</div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        document.getElementById('intro').addEventListener('click', function() {
+    this.classList.add('hide');
+    // Aseguramos que la página se desplace a la parte superior
+    window.scrollTo(0, 0); 
+    this.addEventListener('transitionend', function() {
+        document.body.classList.add('content-visible');
+        AOS.init({
+            easing: 'ease-in-out',
+            duration: 1200,
+            once: false
+        });
+    }, { once: true });
+});
+        // Toggle menú móvil
+        document.getElementById('mobileMenuButton').addEventListener('click', function() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Lógica para el cambio de color del texto principal con transición suave
+        const changingTexts = document.querySelectorAll('.color-changing-text');
+        let isLight = false;
+
+        setInterval(() => {
+            isLight = !isLight;
+            changingTexts.forEach(element => {
+                if (isLight) {
+                    // El fondo es claro, el texto debe ser oscuro
+                    element.style.color = '#4B0082'; // Un color morado oscuro para contrastar
+                } else {
+                    // El fondo es oscuro, el texto debe ser claro
+                    element.style.color = 'white';
+                }
+            });
+        }, 4000); // <-- Ahora 4000ms (4 segundos)
+    </script>
+</body>
+</html>

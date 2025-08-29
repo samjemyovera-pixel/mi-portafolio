@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Proyectos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .project-card {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #8B5CF6;
+            box-shadow: 0 25px 50px -12px rgba(139, 92, 246, 0.25);
+        }
+        
+        .navbar {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+        }
+        
+        .filter-btn {
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: rgba(139, 92, 246, 0.3);
+            border-color: #8B5CF6;
+            transform: scale(1.05);
+        }
+        
+        .back-to-top {
+            background: rgba(139, 92, 246, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .project-image {
+            transition: transform 0.3s ease;
+        }
+        
+        .project-card:hover .project-image {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+    <!-- Navigation -->
+    <nav class="navbar fixed top-0 w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <a href="portafolio.html" class="text-white text-xl font-bold flex items-center space-x-2">
+                    <i class="fas fa-code text-purple-300"></i>
+                    <span>Mi Portafolio</span>
+                </a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="portafolio.html" class="text-white hover:text-purple-300 transition-colors">Inicio</a>
+                    <a href="proyectos.html" class="text-purple-300 font-semibold">Proyectos</a>
+                    <a href="contacto.html" class="text-white hover:text-purple-300 transition-colors">Contacto</a>
+                    <a href="habilidades.html" class="text-white hover:text-purple-300 transition-colors">Habilidades</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section pt-32 pb-20 text-white">
+        <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6" data-aos="fade-up">
+                Mis <span class="text-purple-300">Proyectos</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 text-purple-100" data-aos="fade-up" data-aos-delay="200">
+                Descubre mis trabajos más recientes y creativos
+            </p>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Projects Grid - CENTERED -->
+            <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 justify-center mx-auto" style="max-width: 1200px;">
+                <!-- Project 1 -->
+                <div class="bg-pink-100 rounded-lg shadow-md overflow-hidden project-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="overflow-hidden">
+                        <img src="images/blog nvidia.png" alt="Blog moderno de tecnología con diseño minimalista y colores corporativos de NVIDIA" class="w-full h-48 object-cover project-image">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Blog de Nvidia</h3>
+                        <p class="text-gray-600 mb-4">Un blog sobre todas las caraterísticas de la empesa NVIDIA.</p>
+                        <a href="proyectos y cv/blog de nvidia.html" class="text-purple-800 hover:underline font-medium block mb-2">Ver Proyecto →</a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-pink-100 rounded-lg shadow-md overflow-hidden project-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="overflow-hidden">
+                        <img src="images/evaluador de redes sociales.png" alt="Dashboard de aplicación de gestión de redes con gráficos y métricas en tiempo real" class="w-full h-48 object-cover project-image">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Evaluación de Redes Sociales</h3>
+                        <p class="text-gray-600 mb-4">Una herramienta para evaluar, monitorear y mejorar las redes sociales.</p>
+                        <a href="proyectos y cv/contador de puntos.html" class="text-purple-800 hover:underline font-medium block mb-2">Ver Proyecto →</a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-pink-100 rounded-lg shadow-md overflow-hidden project-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="overflow-hidden">
+                        <img src="images/juego de la culebrita.png" alt="Interfaz de e-commerce elegante con productos destacados y carrito de compras" class="w-full h-48 object-cover project-image">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Snake Game</h3>
+                        <p class="text-gray-600 mb-4">Un juego muy divertido y clásico.</p>
+                        <a href="proyectos y cv/juego de la culebrita.html" class="text-purple-800 hover:underline font-medium block mb-2">Ver Proyecto →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top fixed bottom-8 right-8 p-4 rounded-full text-white shadow-lg transition-all opacity-0 invisible">
+        <i class="fas fa-arrow-up text-xl"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            easing: 'ease-out-cubic'
+        });
+
+        // Back to top functionality
+        const backToTopBtn = document.querySelector('.back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.remove('opacity-0', 'invisible');
+                backToTopBtn.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopBtn.classList.remove('opacity-100', 'visible');
+                backToTopBtn.classList.add('opacity-0', 'invisible');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Filter functionality
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Add filter logic here
+                const filter = btn.textContent.trim().toLowerCase();
+                console.log('Filtering by:', filter);
+            });
+        });
+
+        // Project card hover effects
+        const projectCards = document.querySelectorAll('.project-card');
+        
+        projectCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.zIndex = '10';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.zIndex = '1';
+            });
+        });
+    </script>
+</body>
+</html>

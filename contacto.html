@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .contact-card {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: #8B5CF6;
+            box-shadow: 0 15px 30px -10px rgba(139, 92, 246, 0.25);
+        }
+        
+        .navbar {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+        }
+        
+        .back-to-top {
+            background: rgba(139, 92, 246, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .contact-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .contact-card:hover .contact-icon {
+            transform: scale(1.1);
+        }
+        
+        .cv-download {
+            background: linear-gradient(135deg, #8B5CF6, #EC4899);
+            transition: all 0.3s ease;
+        }
+        
+        .cv-download:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px -5px rgba(139, 92, 246, 0.4);
+        }
+        
+        .info-badge {
+            background: linear-gradient(135deg, #3B82F6, #1D4ED8);
+        }
+        
+        .social-icon {
+            transition: all 0.3s ease;
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .instagram-bg {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+        
+        .tiktok-bg {
+            background: linear-gradient(45deg, #000000, #25f4ee, #fe2c55);
+        }
+        
+        .facebook-bg {
+            background: linear-gradient(45deg, #1877f2, #0a7cff);
+        }
+        
+        .github-bg {
+            background: linear-gradient(45deg, #333333, #6e5494);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+    <!-- Navigation -->
+    <nav class="navbar fixed top-0 w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <a href="index.html" class="text-white text-xl font-bold flex items-center space-x-2">
+                    <i class="fas fa-code text-purple-300"></i>
+                    <span>Mi Portfolio</span>
+                </a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-white hover:text-purple-300 transition-colors">Inicio</a>
+                    <a href="proyectos.html" class="text-white hover:text-purple-300 transition-colors">Proyectos</a>
+                    <a href="habilidades.html" class="text-white hover:text-purple-300 transition-colors">Habilidades</a>
+                    <a href="contacto.html" class="text-purple-300 font-semibold">Contacto</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section pt-32 pb-20 text-white">
+        <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6" data-aos="fade-up">
+                <span class="text-purple-300">Contacto</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 text-purple-100" data-aos="fade-up" data-aos-delay="200">
+                Ponte en contacto conmigo para colaborar en tu próximo proyecto
+            </p>
+            <div class="info-badge inline-flex items-center px-6 py-2 rounded-full text-white font-semibold" data-aos="fade-up" data-aos-delay="400">
+                <i class="fas fa-birthday-cake mr-2"></i>
+                <span>21 años</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Information Section -->
+    <section class="py-20 bg-gradient-to-br from-purple-50 to-pink-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+                    Información de <span class="text-purple-600">Contacto</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Estoy disponible para nuevas oportunidades y proyectos interesantes
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                <!-- Phone -->
+                <div class="contact-card bg-white rounded-xl p-8 shadow-lg" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center mb-6">
+                        <div class="w-14 h-14 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-phone text-white text-2xl contact-icon"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800">Teléfono</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">Disponible para llamadas y WhatsApp</p>
+                    <a href="tel:+584243565052" class="text-2xl font-semibold text-green-600 hover:text-green-700 transition-colors block">
+                        +58 424-3565052
+                    </a>
+                    <div class="mt-4 flex space-x-4">
+                        <a href="https://wa.me/584243565052" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition-colors flex items-center">
+                            <i class="fab fa-whatsapp mr-2"></i>
+                            WhatsApp
+                        </a>
+                        <a href="tel:+584243565052" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors flex items-center">
+                            <i class="fas fa-phone mr-2"></i>
+                            Llamar
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="contact-card bg-white rounded-xl p-8 shadow-lg" data-aos="fade-up" data-aos-delay="400">
+                    <div class="flex items-center mb-6">
+                        <div class="w-14 h-14 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-envelope text-white text-2xl contact-icon"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800">Email</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">Envíame un correo para propuestas de trabajo</p>
+                    <a href="mailto:samuelyoveraperez350@gmail.com" class="text-xl font-semibold text-blue-600 hover:text-blue-700 transition-colors block break-words">
+                        samuelyoveraperez350@gmail.com
+                    </a>
+                    <div class="mt-4">
+                        <!-- Este enlace ya abre el cliente de correo con tu dirección -->
+                        <a href="mailto:samuelyoveraperez350@gmail.com" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg transition-colors flex items-center justify-center">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            Enviar Email
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Redes Sociales Section -->
+            <div class="contact-card bg-white rounded-xl p-8 shadow-lg mb-16" data-aos="fade-up" data-aos-delay="600">
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-share-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-2">Mis Redes Sociales</h3>
+                    <p class="text-gray-600">Sígueme en mis redes para estar al día con mi trabajo</p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/samuel_yovera007/" target="_blank" class="social-icon instagram-bg flex items-center justify-center text-white transform hover:scale-110 transition-transform duration-300">
+                        <i class="fab fa-instagram text-2xl"></i>
+                        <span class="sr-only">Instagram</span>
+                    </a>
+
+                    <!-- TikTok -->
+                    <a href="https://www.tiktok.com/@samuel.yovera?_t=ZM-8z6ZBJE7rWS&_r=1" target="_blank" class="social-icon tiktok-bg flex items-center justify-center text-white transform hover:scale-110 transition-transform duration-300">
+                        <i class="fab fa-tiktok text-2xl"></i>
+                        <span class="sr-only">TikTok</span>
+                    </a>
+
+                    <!-- Facebook -->
+                    <a href="https://www.facebook.com/share/1GrTSUwhg3/" target="_blank" class="social-icon facebook-bg flex items-center justify-center text-white transform hover:scale-110 transition-transform duration-300">
+                        <i class="fab fa-facebook-f text-2xl"></i>
+                        <span class="sr-only">Facebook</span>
+                    </a>
+
+                    <!-- GitHub -->
+                    <a href="https://github.com/samuelyovera7" target="_blank" class="social-icon github-bg flex items-center justify-center text-white transform hover:scale-110 transition-transform duration-300">
+                        <i class="fab fa-github text-2xl"></i>
+                        <span class="sr-only">GitHub</span>
+                    </a>
+                </div>
+
+                <div class="mt-8 text-center">
+                    <p class="text-gray-600 text-sm">Haz clic en cualquier icono para visitar mi perfil</p>
+                </div>
+            </div>
+
+            <!-- CV Download Section -->
+            <div class="bg-white rounded-2xl p-8 shadow-lg" data-aos="fade-up">
+                <div class="text-center mb-8">
+                    <div class="w-20 h-20 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-file-download text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-2">Mi Curriculum Vitae</h3>
+                    <p class="text-gray-600">Descarga mi CV para conocer más sobre mi experiencia y habilidades</p>
+                </div>
+                
+                <div class="cv-download rounded-xl p-6 text-center">
+                    <i class="fas fa-download text-white text-4xl mb-4"></i>
+                    <h4 class="text-xl font-semibold text-white mb-2">Curriculum Vitae</h4>
+                    <p class="text-purple-100 mb-4">Documento PDF - Actualizado</p>
+                    
+                    <!-- Botón de Descarga del CV Modificado -->
+                    <a href="Samuel_Yovera_CV.pdf" download="Samuel_Yovera_CV.pdf" class="bg-white text-purple-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors inline-flex items-center justify-center">
+                        <i class="fas fa-download mr-2"></i>
+                        Descargar CV
+                    </a>
+                    <p class="text-purple-200 text-sm mt-4">*El archivo se descargará automáticamente</p>
+                </div>
+
+                <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <h4 class="font-semibold text-gray-800 mb-2">Información Personal</h4>
+                        <p class="text-gray-600">Samuel Yovera Pérez</p>
+                        <p class="text-gray-600">21 años</p>
+                        <p class="text-gray-600">Desarrollador & Especialista en Redes</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <h4 class="font-semibold text-gray-800 mb-2">Disponibilidad</h4>
+                        <p class="text-gray-600">💼 Disponible para proyectos</p>
+                        <p class="text-gray-600">🌎 Trabajo remoto</p>
+                        <p class="text-gray-600">🚀 Inmediata</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex justify-center space-x-8 mb-6">
+                <a href="tel:+584243565052" class="text-gray-300 hover:text-white transition-colors">
+                    <i class="fas fa-phone"></i>
+                </a>
+                <a href="mailto:samuelyoveraperez350@gmail.com" class="text-gray-300 hover:text-white transition-colors">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <a href="https://www.instagram.com/samuel_yovera007/" target="_blank" class="text-gray-300 hover:text-white transition-colors">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://github.com/samuelyovera7" target="_blank" class="text-gray-300 hover:text-white transition-colors">
+                    <i class="fab fa-github"></i>
+                </a>
+            </div>
+            <p class="text-lg mb-4">¿Listo para comenzar tu proyecto?</p>
+            <a href="#contact-form" class="bg-purple-600 hover:bg-purple-700 text-white px-8 py-3 rounded-full font-semibold transition-colors inline-block">
+                Empezar Ahora
+            </a>
+            <div class="mt-8">
+                <p class="text-gray-400">&copy; 2005 Todos los derechos reservados.</p>
+                <p class="text-gray-400 text-sm mt-2">21 años - Desarrollador & Especialista en Redes</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top fixed bottom-8 right-8 p-4 rounded-full text-white shadow-lg transition-all opacity-0 invisible">
+        <i class="fas fa-arrow-up text-xl"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            easing: 'ease-out-cubic'
+        });
+
+        // Back to top functionality
+        const backToTopBtn = document.querySelector('.back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.remove('opacity-0', 'invisible');
+                backToTopBtn.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopBtn.classList.remove('opacity-100', 'visible');
+                backToTopBtn.classList.add('opacity-0', 'invisible');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Contact card hover effects
+        const contactCards = document.querySelectorAll('.contact-card');
+        
+        contactCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.zIndex = '10';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.zIndex = '1';
+            });
+        });
+
+        // Form submission (placeholder)
+        const contactForm = document.querySelector('form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('¡Mensaje enviado! Te contactaré pronto.');
+                contactForm.reset();
+            });
+        }
+
+        // Social media hover effects
+        const socialIcons = document.querySelectorAll('.social-icon');
+        socialIcons.forEach(icon => {
+            icon.addEventListener('mouseenter', () => {
+                icon.style.transform = 'translateY(-5px) scale(1.1)';
+            });
+            
+            icon.addEventListener('mouseleave', () => {
+                icon.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
+

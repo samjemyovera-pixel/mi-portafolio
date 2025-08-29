@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📊 Evaluación de Redes Sociales</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #e6f2ff;
+      margin: 0;
+      padding: 20px;
+    }
+    header {
+      background: linear-gradient(to right, #0066cc, #66ccff);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    section {
+      background: #ffffff;
+      padding: 20px;
+      margin-top: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    input, select, button {
+      display: block;
+      margin: 10px 0;
+      padding: 10px;
+      font-size: 16px;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #00b894;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #019875;
+    }
+    canvas {
+      max-width: 100%;
+      margin-top: 20px;
+    }
+    .secreto {
+      display: none;
+      background: #fff3f3;
+    }
+    .resaltado {
+      background: #f0fcff;
+      padding: 10px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>📊 Evaluación de Redes Sociales</h1>
+    <p>👥 Actores: Evaluador, Evaluado y Aprobador</p>
+  </header>
+
+  <section>
+    <h2>📝 Registro</h2>
+    <form id="formRegistro">
+      <input type="text" id="nombreRegistro" placeholder="Nombre" required />
+      <select id="rol">
+        <option value="evaluador">Evaluador 🧑‍⚖️</option>
+        <option value="evaluado">Evaluado 👤</option>
+        <option value="aprobador">Aprobador 🔐</option>
+      </select>
+      <button type="submit">Registrarse ✅</button>
+    </form>
+    <p id="registroExitoso" style="color: green;"></p>
+    <button id="botonSecreto" style="display:none;">🔍 Ir a panel de aprobación</button>
+  </section>
+
+  <section>
+    <h2>🗳️ Votación</h2>
+    <form id="formVoto">
+      <input type="text" id="votante" placeholder="Tu nombre (registrado)" required />
+      <input type="text" id="usuario" placeholder="Usuario evaluado" required />
+      <input type="number" id="puntos" placeholder="Puntaje (1 a 10)" min="1" max="10" required />
+      <button type="submit">Votar 🟢</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>📈 Resultados</h2>
+    <canvas id="graficoResultados" height="300"></canvas>
+    <div id="panelVotos" class="resaltado"></div>
+  </section>
+
+  <section id="seccionSecreta" class="secreto">
+    <h2>🔐 Panel Secreto del Aprobador</h2>
+    <div id="detalleAprobador" class="resaltado"></div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const usuariosRegistrados = {};
+    const votos = {};
+    const historialVotos = [];
+    let chart;
+
+    const registroExitoso = document.getElementById("registroExitoso");
+    const listaVotos = document.getElementById("panelVotos");
+    const detalleAprobador = document.getElementById("detalleAprobador");
+    const botonSecreto = document.getElementById("botonSecreto");
+    const seccionSecreta = document.getElementById("seccionSecreta");
+
+    document.getElementById("formRegistro").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const nombre = document.getElementById("nombreRegistro").value.trim();
+      const rol = document.getElementById("rol").value;
+
+      if (!nombre) return;
+      usuariosRegistrados[nombre] = rol;
+      registroExitoso.textContent = `✅ "${nombre}" registrado como ${rol}.`;
+
+      if (rol === "aprobador") {
+        botonSecreto.style.display = "inline-block";
+      }
+
+      e.target.reset();
+      actualizarPanelVotos();
+      actualizarPanelAprobador();
+    });
+
+    botonSecreto.addEventListener("click", () => {
+      seccionSecreta.style.display = "block";
+    });
+
+    document.getElementById("formVoto").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const votante = document.getElementById("votante").value.trim();
+      const usuario = document.getElementById("usuario").value.trim();
+      const puntos = parseInt(document.getElementById("puntos").value);
+
+      if (!usuariosRegistrados[votante] || !usuariosRegistrados[usuario]) {
+        alert("⚠️ Ambos deben estar registrados.");
+        return;
+      }
+
+      if (!votos[usuario]) votos[usuario] = [];
+      votos[usuario].push(puntos);
+      historialVotos.push({ votado: usuario, votante, puntos });
+
+      e.target.reset();
+      actualizarGrafico();
+      actualizarPanelVotos();
+      actualizarPanelAprobador();
+    });
+
+    function generarColorHex(index) {
+      const colores = [
+        "#ff6384", "#36a2eb", "#cc65fe", "#ffce56",
+        "#4bc0c0", "#9966ff", "#ff9f40", "#66bb6a"
+      ];
+      return colores[index % colores.length];
+    }
+
+    function actualizarGrafico() {
+      const etiquetas = votos[Object.keys(votos)[0]]?.map((_, i) => `Voto ${i+1}`) || [];
+      const datasets = Object.keys(votos).map((usuario, i) => ({
+        label: usuario,
+        data: votos[usuario],
+        fill: true,
+        backgroundColor: generarColorHex(i) + "33",
+        borderColor: generarColorHex(i),
+        pointBackgroundColor: generarColorHex(i),
+        tension: 0.3
+      }));
+
+      if (chart) chart.destroy();
+
+      chart = new Chart(document.getElementById("graficoResultados").getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: etiquetas,
+          datasets
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display: true },
+            title: {
+              display: true,
+              text: 'Desempeño por usuario 📈',
+              font: { size: 16 }
+            }
+          },
+          scales: {
+            y: { beginAtZero: true, max: 10 }
+          }
+        }
+      });
+    }
+
+    function actualizarPanelVotos() {
+      listaVotos.innerHTML = "<h3>🧮 Resumen por usuario</h3>";
+      Object.keys(votos).forEach(usuario => {
+        const cantidad = votos[usuario].length;
+        const suma = votos[usuario].reduce((a, b) => a + b, 0);
+        listaVotos.innerHTML += `<p>👤 ${usuario}: Votos = ${cantidad}, Total puntos = ${suma}</p>`;
+      });
+    }
+
+    function actualizarPanelAprobador() {
+      detalleAprobador.innerHTML = "<h3>📋 Historial completo</h3>";
+      historialVotos.forEach((v, i) => {
+        detalleAprobador.innerHTML += `<p>🗳️ ${v.votado} recibió ${v.puntos} puntos de <strong>${v.votante}</strong> (Voto ${i+1})</p>`;
+      });
+    }
+  </script>
+</body>
+</html>

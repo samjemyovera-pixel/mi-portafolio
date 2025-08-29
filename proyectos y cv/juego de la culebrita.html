@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de la Culebrita Morada 🐍</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Press Start 2P', cursive;
+            background-color: #120A1E;
+            color: #f0f0f0;
+            text-align: center;
+        }
+
+        .game-container {
+            position: relative;
+            background-color: #281A3A;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(160, 32, 240, 0.5);
+            border: 2px solid #D8BFD8;
+        }
+
+        h1 {
+            color: #D8BFD8;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        #gameCanvas {
+            background-color: #0F091A;
+            border: 3px solid #D8BFD8;
+            box-shadow: 0 0 10px rgba(160, 32, 240, 0.8);
+        }
+
+        .score-board {
+            margin-top: 15px;
+            font-size: 1rem;
+            color: #D8BFD8;
+        }
+
+        .menu {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(40, 26, 58, 0.95);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(160, 32, 240, 0.8);
+            display: none;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 10;
+        }
+
+        .menu h2 {
+            color: #D8BFD8;
+            margin-bottom: 10px;
+        }
+
+        .menu button {
+            padding: 12px 25px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #120A1E;
+            background-color: #D8BFD8;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .menu button:hover {
+            background-color: #B288C9;
+        }
+        
+        #scoreListContainer {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(40, 26, 58, 0.95);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(160, 32, 240, 0.8);
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 10;
+            width: 80%;
+            max-height: 80%;
+            overflow-y: auto;
+        }
+
+        #scoreListContainer h2 {
+            color: #D8BFD8;
+            margin-bottom: 10px;
+        }
+
+        #scoreList {
+            list-style-type: none;
+            padding: 0;
+            color: #D8BFD8;
+        }
+
+        #scoreList li {
+            background-color: #1a0e28;
+            padding: 8px;
+            margin-bottom: 5px;
+            border-radius: 3px;
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <h1>Juego de la Culebrita</h1>
+        <canvas id="gameCanvas" width="400" height="400"></canvas>
+        <div class="score-board">
+            Puntuación: <span id="score">0</span>
+        </div>
+        <button id="restartBtn" style="display: none;">Reiniciar</button>
+        
+        <div id="gameOverMenu" class="menu">
+            <h2>¡Fin del juego!</h2>
+            <p>Puntuación: <span id="finalScore">0</span></p>
+            <button id="playAgainBtn">Jugar de nuevo</button>
+            <button id="viewScoresBtn">Ver todos los puntajes</button>
+            <button id="endGameBtn">Fin del juego</button>
+        </div>
+
+        <div id="scoreListContainer" class="menu">
+            <h2>Puntajes Anteriores</h2>
+            <ul id="scoreList"></ul>
+            <button id="backBtn">Volver</button>
+        </div>
+
+    </div>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const scoreElement = document.getElementById('score');
+        const finalScoreElement = document.getElementById('finalScore');
+        const gameOverMenu = document.getElementById('gameOverMenu');
+        const scoreListContainer = document.getElementById('scoreListContainer');
+        const scoreList = document.getElementById('scoreList');
+        const playAgainBtn = document.getElementById('playAgainBtn');
+        const viewScoresBtn = document.getElementById('viewScoresBtn');
+        const endGameBtn = document.getElementById('endGameBtn');
+        const backBtn = document.getElementById('backBtn');
+
+        const gridSize = 20;
+        const tileCount = canvas.width / gridSize;
+        let score = 0;
+        let snake = [{ x: 10, y: 10 }];
+        let food = {};
+        let dx = 0;
+        let dy = 0;
+        let isGameOver = false;
+
+        function generateFood() {
+            food = {
+                x: Math.floor(Math.random() * tileCount),
+                y: Math.floor(Math.random() * tileCount)
+            };
+        }
+
+        function draw() {
+            ctx.fillStyle = '#0F091A';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#A020F0';
+            snake.forEach(segment => {
+                ctx.fillRect(segment.x * gridSize, segment.y * gridSize, gridSize - 1, gridSize - 1);
+            });
+
+            ctx.fillStyle = '#D8BFD8';
+            ctx.fillRect(food.x * gridSize, food.y * gridSize, gridSize - 1, gridSize - 1);
+        }
+
+        function update() {
+            if (isGameOver) return;
+
+            const head = { x: snake[0].x + dx, y: snake[0].y + dy };
+
+            // Colisión con los bordes
+            if (head.x < 0 || head.x >= tileCount || head.y < 0 || head.y >= tileCount) {
+                endGame();
+                return;
+            }
+
+            // Colisión consigo misma
+            for (let i = 1; i < snake.length; i++) {
+                if (head.x === snake[i].x && head.y === snake[i].y) {
+                    endGame();
+                    return;
+                }
+            }
+
+            snake.unshift(head);
+
+            // Come la comida
+            if (head.x === food.x && head.y === food.y) {
+                score++;
+                scoreElement.textContent = score;
+                generateFood();
+            } else {
+                snake.pop();
+            }
+
+            draw();
+        }
+
+        function changeDirection(event) {
+            const keyPressed = event.key;
+            if (isGameOver) return;
+
+            const goingUp = dy === -1;
+            const goingDown = dy === 1;
+            const goingRight = dx === 1;
+            const goingLeft = dx === -1;
+
+            if (keyPressed === 'ArrowUp' && !goingDown) {
+                dx = 0;
+                dy = -1;
+            }
+            if (keyPressed === 'ArrowDown' && !goingUp) {
+                dx = 0;
+                dy = 1;
+            }
+            if (keyPressed === 'ArrowLeft' && !goingRight) {
+                dx = -1;
+                dy = 0;
+            }
+            if (keyPressed === 'ArrowRight' && !goingLeft) {
+                dx = 1;
+                dy = 0;
+            }
+        }
+
+        function endGame() {
+            isGameOver = true;
+            finalScoreElement.textContent = score;
+            gameOverMenu.style.display = 'flex';
+            
+            // Guardar el puntaje
+            let scores = JSON.parse(localStorage.getItem('snakeScores')) || [];
+            scores.push({ score: score, date: new Date().toLocaleString() });
+            localStorage.setItem('snakeScores', JSON.stringify(scores));
+        }
+
+        function viewScores() {
+            gameOverMenu.style.display = 'none';
+            scoreListContainer.style.display = 'flex';
+            
+            scoreList.innerHTML = ''; // Limpiar la lista
+            let scores = JSON.parse(localStorage.getItem('snakeScores')) || [];
+            
+            // Ordenar de mayor a menor
+            scores.sort((a, b) => b.score - a.score);
+
+            if (scores.length === 0) {
+                scoreList.innerHTML = '<li>No hay puntajes guardados.</li>';
+            } else {
+                scores.forEach((item, index) => {
+                    const listItem = document.createElement('li');
+                    listItem.textContent = `${index + 1}. ${item.score} - ${item.date}`;
+                    scoreList.appendChild(listItem);
+                });
+            }
+        }
+
+        function initGame() {
+            isGameOver = false;
+            score = 0;
+            scoreElement.textContent = score;
+            snake = [{ x: 10, y: 10 }];
+            dx = 0;
+            dy = 0;
+            generateFood();
+            draw();
+            gameOverMenu.style.display = 'none';
+            scoreListContainer.style.display = 'none';
+        }
+        
+        function backToMenu() {
+            scoreListContainer.style.display = 'none';
+            gameOverMenu.style.display = 'flex';
+        }
+
+        document.addEventListener('keydown', changeDirection);
+        playAgainBtn.addEventListener('click', initGame);
+        viewScoresBtn.addEventListener('click', viewScores);
+        endGameBtn.addEventListener('click', initGame); // Volver al inicio, el mismo que reiniciar
+        backBtn.addEventListener('click', backToMenu);
+
+        // Bucle principal del juego
+        setInterval(update, 100);
+        
+        initGame();
+    </script>
+</body>
+</html>
